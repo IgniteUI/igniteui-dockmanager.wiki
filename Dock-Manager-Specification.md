@@ -32,7 +32,7 @@
 | 0.3       | Diyan Dimitrov   | Oct 30, 2020      | Update API spec          |
 | 0.4       | Dimitar Dimitrov | Nov 24, 2020      | Localization             |
 | 0.5       | Diyan Dimitrov   | Aug 11, 2021      | CSS Parts                |
-| 0.6       | Diyan Dimitrov   | Aug 30, 2023      | Moved spec from igniteui |
+| 0.6       | Ivaylo Barakov   | Aug 30, 2023      | Moved spec from igniteui |
 
 ## <a name='revision-history'>2. Overview</a>
 The Dock Manager provides a framework for complex layouts splitting the view into multiple smaller ones. This can be done recursively in order to create arbitrary layouts that can be manipulated and adjusted at runtime.
