@@ -140,6 +140,12 @@ The Dock Manager provides built-in localized strings for the following languages
 | maximizedPane   | Gets/sets the maximized pane.                                                  | `IgcContentPane` \| `IgcSplitPane` \| `IgcTabGroupPane` |
 | resourceStrings | Gets/sets the resource strings.                                                | `IgcDockManagerResourceStrings` |
 | allowFloatingPanesResize | Determines whether the end user is allowed to resize floating panes. Defaults to true. | `boolean` |
+| containedInBoundaries | Determines whether the floating panes are kept inside the Dock Manager boundaries. Defaults to false. | `boolean` |
+| showHeaderIconOnHover | Determines which tab header icons should show when hovering over the tab with the mouse. Defaults to undefined. | `closeOnly` \| `moreOptionsOnly` \| `all` |
+| showPaneHeaders | Determines whether pane headers are only shown on hover or always visible. Defaults to 'always'.| `onHoverOnly` \| `always` |
+| disableKeyboardNavigation| Disables the built-in keyboard shortcuts for pane navigation. Defaults to false. | `boolean` |
+| allowInnerDock | Determines whether the end user is allowed to inner dock panes. Defaults to true. | `boolean` |
+| proximityDock | Determines whether the end user can dock the dragged pane by dragging it close to the target pane edges. If enabled, docking indicators are not visible. Defaults to false. | `boolean` |
 
 
 ##### Methods
@@ -148,6 +154,7 @@ The Dock Manager provides built-in localized strings for the following languages
 |------------|----------------------------|-------------------------------------------------|----------------------|
 | dropPane   | Performs drop of the `draggedPane` into the specified `dropPosition`. Returns true if the pane has been docked otherwise returns false. | `Promise<boolean>` | |
 | removePane | Removes a pane from the layout. | `Promise<void>` | pane: `IgcDockManagerPane` |
+| focusPane  | Focuses a pane from the layout. | `Promise<void>` | contentId: `string` |
 
 ##### Events
 
@@ -155,11 +162,13 @@ The Dock Manager provides built-in localized strings for the following languages
 |------------------------|--------------------------------------------------------|------------|-----------------------------------|
 | splitterResizeStart    | Raised when a splitter resizing starts                 | false      | `CustomEvent`                     |
 | splitterResizeEnd      | Raised when a splitter resizing ends                   | false      | `CustomEvent`                     |
+| layoutChange      | Raised when the layout updates               | true       | `CustomEvent`|
 | paneHeaderConnected    | Raised when a pane header element is connected         | false      | `CustomEvent<IgcPaneHeaderConnectionEventArgs>` |
 | paneHeaderDisconnected | Raised when a pane header element is disconnected      | false      | `CustomEvent<IgcPaneHeaderConnectionEventArgs>` |
 | tabHeaderConnected     | Raised when a tab header element is connected          | false      | `CustomEvent<IgcTabHeaderConnectionEventArgs>` |
 | tabHeaderDisconnected  | Raised when a tab header element is disconnected       | false      | `CustomEvent<IgcTabHeaderConnectionEventArgs>` |
 | paneClose              | Raised when panes are about to close                   | true       | `CustomEvent<IgcPaneCloseEventArgs>` |
+| paneScroll              | Raised when pane is scrolled.                         | true       | `CustomEvent<IgcPaneScrollEventArgs>` |
 | paneDragStart          | Raised when a pane drag starts                         | true       | `CustomEvent<IgcPaneDragStartEventArgs>` |
 | paneDragOver           | Raised when a pane is dragged over                     | true       | `CustomEvent<IgcPaneDragOverEventArgs>` |
 | paneDragEnd            | Raised when a pane drag ends                           | false      | `CustomEvent<IgcPaneDragEndEventArgs>` |
@@ -167,33 +176,39 @@ The Dock Manager provides built-in localized strings for the following languages
 | floatingPaneResizeEnd  | Raised when a floating pane resize operation ends.     | false      | `CustomEvent<IgcFloatingPaneResizeEventArgs>` |
 | floatingPaneResizeStart| Raised when a floating pane resizing operation starts. | true       | `CustomEvent<IgcFloatingPaneResizeEventArgs>` |
 | floatingPaneResizeMove | Raised when a floating pane resizing operation is in progress. | true| `CustomEvent<IgcFloatingPaneResizeMoveEventArgs>` |
-| activePaneChanged      | Raised when a pane is selected/activated               | true       | `CustomEvent<IgcActivePaneEventArgs>`
+| activePaneChanged      | Raised when a pane is selected/activated               | true       | `CustomEvent<IgcActivePaneEventArgs>` |
 
 ##### CSS Parts
 |Name | Description |
 |-----|-------------|
-| content-pane | The content pane component |
+| content-pane | The content pane component. |
+| split-pane | The split pane component |
+| floating-window | Indicates a floating pane |
 | pane-header | The content pane header component |
 | pane-header-content | The content area of the content pane header |
 | pane-header-actions | The actions area of the content pane header |
-| active | Indicates an active state. Applies to `pane-header`, `pane-header-content`, `pane-header-actions`, `tab-header`. |
-| floating | Indicates a floating pane placement. Applies to `pane-header`, `pane-header-content`, `pane-header-actions`. |
-| window| Indicates a floating window placement. Applies to `pane-header`, `pane-header-content`, `pane-header-actions`. |
-| split-pane | The split pane component |
+| pane-header-close-button| The close button of a pane header |
+| pane-header-maximize-button| The maximize button of a pane header |
+| pane-header-minimize-button| The minimize button of a pane header |
+| pane-header-pin-button| The pin button of a pane header |
+| pane-header-unpin-button| The unpin button of a pane header |
 | splitter | The resizing splitter component |
 | splitter-base | The base element of the splitter component |
 | splitter-ghost | The ghost element of the splitter component |
-| unpinned-pane-header | The unpinned pane header component |
-| tab-header | The tab header component |
-| selected | Indicates a selected state. Applies to `tab-header`. |
-| tab-strip-area | The tab strip area containing the tab headers |
-| tab-strip-actions | The tab strip area containing the tab headers |
+| splitter-handle | Indicates the custom splitter handle. |
+| tab-panel | The tab panel component |
+| tab-strip-area | The tab strip area containing the tab headers. |
+| tab-strip-actions | The tab strip area containing the tab actions. |
+| tabs-container | The container area of the tabs |
 | tabs-content | The content area of the tabs |
-| document | Indicates a document host. Applies to `tabs-content`. |
-| top | Indicates a top tabs position. Applies to `tab-header`, `tab-strip-area`, `tab-strip-actions`. |
-| bottom | Indicates a bottom tabs position. Applies to `tab-header`, `tab-strip-area`, `tab-strip-actions`. |
+| tabs-minimize-button | The minimize button of the tabs |
+| tabs-maximize-button | The minimize button of the tabs |
+| tabs-more-button | The more button of the tabs |
 | context-menu | The context menu component |
 | context-menu-item | An item in the context menu component |
+| context-menu-content | The content section of the context menu component |
+| context-menu-close-button | The close button in the context menu component |
+| context-menu-unpin-button | The unpin button in the context menu component|
 | docking-preview | The docking preview area |
 | docking-indicator | The non-root docking indicator |
 | root-docking-indicator | The root docking indicator |
@@ -203,6 +218,48 @@ The Dock Manager provides built-in localized strings for the following languages
 | pane-navigator-items-group | An items group in the pane navigator component |
 | pane-navigator-items-group-title | The title element of an items group in the pane navigator |
 | pane-navigator-item | An item in the pane navigator |
+| tab-header | The tab header component |
+| header-title | The header title area of a tab header. |
+| tab-header-close-button | The close button of a tab header |
+| tab-header-more-options-button | The more options button of a tab header |
+| unpinned-pane-header | The unpinned pane header component |
+| unpinned-tab-area | Indicates the unpinned tab area. |
+| unpinned-tab-area--left | Indicates the unpinned tab area on the left. |
+| unpinned-tab-area--right | Indicates the unpinned tab area on the right. |
+| unpinned-tab-area--bottom | Indicates the unpinned tab area on the bottom. |
+| unpinned-tab-area--horizontal | Indicates a horizontal unpinned tab area with top or bottom location. |
+| unpinned-tab-area--hidden | Indicates an unpinned tab area without any panes. |
+| single-floating | Applies to a single floating `content-pane`. |
+| active | Indicates an active state. Applies to `pane-header`, `pane-header-content`, `pane-header-actions`, `tab-header`, `unpinned-pane-header`, `tab-header-close-button`, `tab-header-more-options-button`  . |
+| disabled | Indicates a disabled state. Applies to `context-menu`, `pane-navigator`, `content-pane`, `pane-header`, `pane-header-content`, `pane-header-actions`, `unpinned-pane-header`, `tab-header`, `tab-panel`, `pane-navigator-item`. |
+| floating | Indicates a floating pane placement. Applies to `pane-header`, `pane-header-content`, `pane-header-actions`, `tab-header-more-options`. |
+| window| Indicates a floating window placement. Applies to `pane-header`, `pane-header-content`, `pane-header-actions`. |
+| selected| Indicates a selected state. Applies to `tab-header`, `tab-header-close-button`, `pane-navigator-item`, `tab-panel` |
+| document | Indicates a document host. Applies to `tabs-content`. |
+| start | Indicates a position at start. Applies to `unpinned-pane-header`. |
+| end | Indicates a position at end. Applies to `unpinned-pane-header`. |
+| top | Indicates a top tabs position. Applies to `tab-header`, `tab-strip-area`, `tab-strip-actions`. |
+| bottom | Indicates a bottom tabs position. Applies to `tab-header`, `tab-strip-area`, `tab-strip-actions`. |
+| horizontal | Indicates a horizontal position. Applies to `unpinned-pane-header`, `splitter-handle`. |
+| vertical | Indicates a vertical position. Applies to `unpinned-pane-header`, `splitter-handle`. |
+| hovered | Indicates a hovered state. Applies to `tab-header-close-button` |
+| hover-preview-close | Indicates the close button shown on hover. Applies to `tab-header`. |
+| hover-preview-options | Indicates the more options button shown on hover. Applies to `tab-header`. |
+
+##### Slots
+| Name                  | Description                                  |
+| --------------------- | -------------------------------------------- |
+| pinButton             | The pin button slot.                         |
+| unpinButton           | The unpin button slot.                       |
+| maximizeButton        | The maximize button slot.                    |
+| minimizeButton        | The minimize button slot.                    |
+| moreOptionsButton     | The more options button slot.                |
+| closeButton           | The close button in pane and tab headers     |
+| moreTabsButton        | The more tabs button slot in tabs component. |
+| tabHeaderCloseButton  | The close button slot of a tab header.       |
+| paneHeaderCloseButton | The close button slot of a pane header.      |
+| splitterHandle        | The splitter handle slot.                    |
+
 
 #### IgcDockManagerLayout
 
@@ -222,15 +279,21 @@ The Dock Manager provides built-in localized strings for the following languages
 | headerId         | The slot attribute's value of the header element. If headerId is set, the header will be disregarded. | false | `string` |
 | tabHeaderId      | The slot attribute's value of the tab header element. If not set, the `header` property value is used. | false | `string` |
 | unpinnedHeaderId | The slot attribute's value of the unpinned header element. If not set, the `header` property value is used. | false | `string` |
+| floatingHeaderId | The slot attribute's value of the floating header element. If not set, the `headerId` property value is used. | false | `string` |
+| documentOnly     | Marks that a content pane can be docked only inside a document host. Defaults to false . | false | `boolean` |
 | size             | The relative size of the pane. Defaults to 100. | false | `number` |
-| unpinnedSize     | The absolute size of the pane in an unpinned state. Defaults to 200. | false | `number` |
 | isPinned         | Describes whether a content pane is pinned or not. Defaults to true. | false | `boolean` |
+| isMaximized         | Determines whether a content pane is maximized or not. Defaults to false. | false | `boolean` |
+| unpinnedSize     | The absolute size of the pane in an unpinned state. Defaults to 200. | false | `number` |
 | unpinnedLocation | If not set the Dock Manager automatically calculates it based on the location of the pane relatively to the document host. If more than one document host is presented, the closest one in the pane hierarchy will be used for the calculation. If there is no document host, the default location is left. | false | `IgcUnpinnedLocation` |
 | allowClose       | Specifies whether the end user is allowed to close the pane. Defaults to true. | false | `boolean` |
 | allowPinning  | Specifies whether the end user is allowed to pin/unpin the pane. Defaults to true. | false | `boolean` |
 | allowDocking  | Specifies whether the end user is allowed to dock the pane. Defaults to true. | false | `boolean` |
 | allowFloating | Specifies whether the end user is allowed to make the pane floating. Defaults to true. | false | `boolean` |
+| allowMaximize | Determines whether the end user is allowed to maximize the pane. Defaults to true. | false | `boolean` |
+| acceptsInnerDock | Determines whether the end user can inner dock another pane in this one. Defaults to true. | false | `boolean` |
 | hidden        | Determines whether a pane is hidden in the UI. Defaults to false. | false | `boolean` |
+| disabled      | Determines whether a pane is disabled. Defaults to false. | false | `boolean` |
 
 \* - Marked API members are still not implemented.
 
@@ -247,6 +310,8 @@ The Dock Manager provides built-in localized strings for the following languages
 | floatingWidth    | The absolute width of the pane. Applies only for floating panes. Defaults to 100. | false | `number` |
 | floatingHeight   | The absolute height of the pane. Applies only for floating panes. Defaults to 100. | false | `number` |
 | floatingResizable| Determines whether floating pane resizing is allowed. Applies only for floating panes.| false | `boolean` |
+| allowEmpty       | Determines whether the pane should present in the UI when empty. | false | `boolean` |
+| isMaximized       | Determines whether a split pane is maximized or not. Defaults to false. | false | `boolean` |
 
 #### IgcTabGroupPane
 
@@ -257,6 +322,9 @@ The Dock Manager provides built-in localized strings for the following languages
 | panes            | The child content panes of the tab group. | true | `IgcDockManagerPane[]` |
 | size             | The relative size of the pane. Defaults to 100. | false | `number` |
 | selectedIndex    | The index of the selected tab. | false | `number` |
+| allowEmpty       | Determines whether the pane should present in the UI when empty. | false | `boolean` |
+| isMaximized      | Determines whether a split pane is maximized or not. Defaults to false. | false | `boolean` |
+
 
 #### IgcDocumentHost
 
@@ -266,6 +334,17 @@ The Dock Manager provides built-in localized strings for the following languages
 | type             | The type of the pane. | true| `IgcDockManagerPaneType.documentHost` |
 | rootPane         | The root split pane of the document host. | true | `IgcSplitPane` |
 | size             | The relative size of the pane. Defaults to 100. | false | `number` |
+
+#### IgcDockingIndicator
+
+| Name             | Description                        | Required | Type           |
+|------------------|------------------------------------|----------|----------------|
+| position |Gets the position of the docking indicator. | false | `IgcDockingIndicatorPosition` |
+| isRoot     | Gets a value indicating whether the docking indicator is a root one. | true| `boolean` |
+| direction| Gets a value indicating the direction of the docking indicator. | true | `string` |
+
+
+
 
 #### IgcPaneHeaderElement/IgcTabHeaderElement
 
@@ -282,9 +361,13 @@ The Dock Manager provides built-in localized strings for the following languages
 | unpin            | false    | `string`       |
 | maximize         | false    | `string`       |
 | minimize         | false    | `string`       |
+| panes            | false    | `string`       |
+| documents        | false    | `string`       |
+| moreTabs         | false    | `string`       |
 | moreOptions      | false    | `string`       |
 
-#### Other
+
+##### Other
 
 | Name               | Description                   | Return type    | Parameters                                                     |
 |--------------------|-------------------------------|----------------|----------------------------------------------------------------|
