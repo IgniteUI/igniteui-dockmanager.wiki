@@ -89,7 +89,8 @@ As a developer:
 * I want to be able to dock panes programmatically by making changes to the tree.
 * I want to be able to persist the organization of panes and load it next time that the dock manager is opened.
 * I want to be able to exclude certain panes from the organization upon persisting it.
-* I want to be able to define a special content pane (document content), which would be the main one and cannot be unpinned/minimized/sent to the tray. Its tabs are positioned at the top of the window unlike panes that have tabs at the bottom
+* I want to be able to define a special content pane (document content), which would be the main one and cannot be unpinned/minimized/sent to the tray. Its tabs are positioned at the top of the window unlike panes that have tabs at the bottom.
+
 ![](https://i.ibb.co/c3g3Vkh/Document-Tab.png)
 
 * I want to be able to freeze/unfreeze tabs in the document pane via pin/unpin action icon which would keep them in view under any circumstances - if necessary multiple rows of frozen tabs will be shown with the ones not frozen filling up the available space.
