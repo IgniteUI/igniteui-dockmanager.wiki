@@ -297,8 +297,6 @@ The Dock Manager provides built-in localized strings for the following languages
 | hidden        | Determines whether a pane is hidden in the UI. Defaults to false. | false | `boolean` |
 | disabled      | Determines whether a pane is disabled. Defaults to false. | false | `boolean` |
 
-\* - Marked API members are still not implemented.
-
 #### IgcSplitPane
 
 | Name             | Description                        | Required | Type           |
