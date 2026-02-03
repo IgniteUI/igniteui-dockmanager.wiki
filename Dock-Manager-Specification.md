@@ -127,7 +127,7 @@ The Dock Manager component supports localizing the strings shown in the context 
 
 The Dock Manager provides built-in localized strings for the following languages: English(`en`), Japanese(`jp`), Korean(`ko`) and Spanish(`es`). In order to provide resource strings for another language use the `addResourceStrings(language, resourceStrings)` method where `language` is the custom string that has to be set to the `lang` attribute and `resourceStrings` is an implementation of `IgcDockManagerResourceStrings` containing all custom resource strings.
 
-# API Reference
+### <a name='api'>API Reference</a>
 
 ## Component
 
