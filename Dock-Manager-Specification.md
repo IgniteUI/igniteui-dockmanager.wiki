@@ -34,6 +34,7 @@
 | 0.5       | Diyan Dimitrov   | Aug 11, 2021      | CSS Parts                |
 | 0.5       | Ivaylo Barakov   | Aug 30, 2023      | Moved spec from igniteui |
 | 0.6       | Ivaylo Barakov   | Sep 12, 2023      | Update API section       |
+| 0.7       | Galina Edinakova | Feb 05, 2026      | Update API section       |
 
 ## <a name='revision-history'>2. Overview</a>
 The Dock Manager provides a framework for complex layouts splitting the view into multiple smaller ones. This can be done recursively in order to create arbitrary layouts that can be manipulated and adjusted at runtime.
@@ -42,74 +43,58 @@ The Dock Manager provides a framework for complex layouts splitting the view int
 
 ### <a name='end-user-stories'>End User Stories</a>
 As an end user:
-* I want to be able to dock a pane to the left, right, top, or bottom to any level of nesting including the global/root one.
-* I want to split my full-screen window in left and right pane in order to compare document versions.
-* I want to dock a real-time log pane at the bottom of my window.
-* I want to dock a pane with commands and operations to the top of my window similar to the MS Office Ribbon.
-* I expect a visual indication (joystick) about the available positions to dock panes that is contextual to the pane over which my cursor currently is positioned.
-* I want to be able to maximize/minimize a pane.
-* I expect to be able to have multiple tabbed views for a certain pane.
-* I expect to be able to iterate through the tabs of a pane by pressing the Ctrl+F6/Shift+Ctrl+F6 key (Cmd to replace Ctrl on a Mac). Upon reaching the last tab of a pane pressing Ctrl+F6 would take me to the next pane. Upon reaching the first tab of a pane pressing the Shift+Ctrl+F6 would take me to the previous pane.
-* I expect to be able to iterate through the dock manager windows by pressing the Alt+F6/Alt+Ctrl+F6 key.
-* I want to be able to reorder the tabs in a pane via drag and drop.
-* I want to list all tabs of a pane that are not visible in a dropdown when the total amount of tabs cannot be fit in the width available.
+* I want to dock a pane left, right, top, or bottom at any nesting level, including the root.
+* I want joystick indicators that clearly show valid docking targets.
+* I want to split a full-screen view left/right to compare documents side by side.
+* I want to dock real-time logs at the bottom of the layout.
+* I want to dock commands or ribbon-style content at the top of the layout.
+* I expect multiple tabbed views per pane.
+* I want to reorder tabs via drag/drop.
+* I want overflow tabs to appear in a dropdown when space is limited.
 
 ![](https://i.ibb.co/wwzSHR1/Many-Tabs.png)
 
-* I want to stash all the panes that I don't need at the moment in a tray. 
-* I want to pin a docked pane, which would send it (including all the tabs it may have) to the tray for that pane.
-* I want to open the tray and unpin a certain pane (with all the tabs it may have) to bring it to its last docked position or float it.
-* I want to close a pane (docked or floating), which would remove it from the dock manager layout, including all the tabs it may have.
-* I want to open the tray and drag an item to a destination pane and dock it to a certain position.
-* I want to open/close the tray area similar to how a navigation drawer may slide in and out.
-* I want to be able to resize the tray by dragging its border towards the panes adjacent to it.
-* I expect that if I close my application and open it again, it would show the last layout I have created.
-* I want to be able to save my layout so that I can apply it later and use it again.
-* I expect that if I have a layout and load another one the panes in my current layout will be taken and docked accordingly to the newly loaded one respecting the tree structure depicting the organization of panes.
-* I want to move the splitting border between two panes to change their relative sizes. 
-* I want to move the splitting border between a pane and a split-pane which will cause the window to force the resizing of its children accordingly.
-* When moving the splitting border causes a pane to not be able to fit its visible tabs anymore, I expect the active tab to move to the first position so that it is always visible and the tab that comes last to be removed as a tab and appear in a dropdown. On the contrary, if moving the splitting border makes more space in a pane for a tab, the last tab that got moved to the dropdown will be moved back in as a tab.
-
-![](https://i.ibb.co/wwzSHR1/Many-Tabs.png)
-
-* I want to take a pane and float it on top of all others.
-* I want to take a floating pane and drag it outside the dock manager/browser window.
-* I want to list all applicable actions for a pane in a dropdown that is shown from an action icon.
-
-![](https://i.ibb.co/w6W3PB4/Many-Actions.png)
-
-* I want to dock a pane as a tab of another view without splitting the content area.
-* I expect a dialog that would list all the panes in the dock manager and let me navigate between them choosing which on to move my focus to in the end.
-* I want to double click a pane header in order to maximize it or restore it to its original size once maximized.
-* I want to double click a pane header while holding a modifier key CTRL/CMD in order to float it or dock it to its original place once floated.
+* I expect to cycle tabs with Ctrl+F6/Shift+Ctrl+F6 (Cmd on Mac).
+* I expect to cycle panes or windows with Alt+F6/Alt+Shift+F6.
+* I want to stash panes in a tray via pin/unpin.
+* I want to open, close, and resize the tray.
+* I want to drag items from the tray to dock them back into the layout.
+* I want to save my layout and restore it so it reopens the same way.
+* When loading another layout, I expect existing panes to re-dock following the new structure.
+* I want to move splitters to resize panes.
+* When space is tight, I want the active tab kept visible while extra tabs move into a dropdown.
+* I want to float any pane (even outside the host) and bring it on top.
+* I want to double-click a header to maximize or restore a pane.
+* I want to Ctrl/Cmd+double-click a header to float or dock a pane.
+* I want a pane header menu that lists applicable actions.
+* I want to dock a pane as a tab without splitting the host.
+* I want a navigator dialog to jump quickly to panes.
 
 ### <a name='developer-stories'>Developer Stories</a>
 As a developer:
-* I want to define a tree structure that defines the hierarchy of my panes.
-* I want to define relative proportions for the area that siblings occupy from a certain pane.
-* I want to be able to dock panes programmatically by making changes to the tree.
-* I want to be able to persist the organization of panes and load it next time that the dock manager is opened.
-* I want to be able to exclude certain panes from the organization upon persisting it.
-* I want to be able to define a special content pane (document content), which would be the main one and cannot be unpinned/minimized/sent to the tray. Its tabs are positioned at the top of the window unlike panes that have tabs at the bottom.
+* I want to define a pane hierarchy with relative sizes.
+* I want to dock, undock, and close panes programmatically.
+* I want to persist layouts and restore them later.
+* I want to exclude specific panes from persistence or restoration.
+* I want a document host whose tabs sit at the top.
+* I want document-host tabs that cannot be unpinned or minimized.
+* I want the document host to support one document per tab.
 
 ![](https://i.ibb.co/c3g3Vkh/Document-Tab.png)
 
-* I want to be able to freeze/unfreeze tabs in the document pane via pin/unpin action icon which would keep them in view under any circumstances - if necessary multiple rows of frozen tabs will be shown with the ones not frozen filling up the available space.
-* I expect that it is easy to distinguish the document area from the docked panes i.e. document area has tabs at the top, while for a pane they are always rendered at the bottom.
-* I want to be able to unpin and pin panes programatically.
-* I want to be able to determine whether an action (unpin, close etc.)on a given pane affects all its child panes recursively (default) or affects just the parent and makes its former children into present siblings.
-* I want to be able to set a certain pane as floatable which will make it appear above all others programmatically.
-* I want to be able to close a certain pane programmatically persisting its state upon closing e.g. pinned/unpinned.
-* I want to load a set of documents each in its own tab for a certain pane.
-* I expect that each tab sizes according to the document name it has to display.
-* I expect to have a tray, which can be opened or closed and it comes out of the box.
-* I expect to have a suggestive layout visualization (joystick), which shows all possible docking action and it comes out of the box.
-* I want to be able to define allowable docking positions for a give pane, by default it can be docked in all directions.
-* I want to be able to freeze the arrangement of panes so that the user cannot resize or rearrange them but may only flip through the tabs in a certain pane and browse the document that it displays.
-* I want to be able to set a minimum width and height values for every pane of the dock manager.
-* I expect to be provided with a template for the tab name that by default displays only text allowing icons or images to be added to it.
-* I expect to be provided with a template for the pane name that by default displays only text allowing icons or images to be added to it.
-* I want to be able to change the language of all strings shown in context menus, tooltips, etc. and/or provide custom strings for each of them
+* I want frozen tabs via pin/unpin with extra rows when needed.
+* I want a clear visual distinction between the document area (tabs on top) and other panes (tabs on bottom).
+* I want to pin or unpin panes programmatically.
+* I want to choose whether close or unpin actions affect all descendant panes or only the selected pane.
+* I want to control docking, pinning, floating, and maximizing permissions per pane.
+* I want to mark panes as document-only.
+* I want to set minimum sizes per pane.
+* I want to freeze arrangements to block user resize or rearrange while still allowing tab browsing.
+* I want to provide templates for tab headers with text, icons, or images.
+* I want to provide templates for pane headers with text, icons, or images.
+* I want to rely on built-in tray and docking indicators without extra work.
+* I want to define allowable docking positions per pane.
+* I want to localize all UI strings via `resourceStrings` or `lang`.
 
 ## <a name='functionality'>4. Functionality</a>
 
@@ -123,606 +108,314 @@ As a developer:
 
 ### <a name='globalization'>Globalization/Localization</a>
 
-The Dock Manager component supports localizing the strings shown in the context menus, tooltips and aria attributes. By default the Dock Manager detects the language of the page by searching for a `lang` attribute on any of its parents. If the `lang` attribute is not set or is set to a value which the Dock Manager does not support, the default language used is English(`en`). The Dock Manager exposes `resourceStrings` property which allows the user to modify the strings. If the `resourceStrings` property is set by the user, the Dock Manager will use it no matter what `lang` attribute is set.
-
-The Dock Manager provides built-in localized strings for the following languages: English(`en`), Japanese(`jp`), Korean(`ko`) and Spanish(`es`). In order to provide resource strings for another language use the `addResourceStrings(language, resourceStrings)` method where `language` is the custom string that has to be set to the `lang` attribute and `resourceStrings` is an implementation of `IgcDockManagerResourceStrings` containing all custom resource strings.
-
-### <a name='api'>API Reference</a>
-
-### Component
-
-#### `<igc-dockmanager>`
-
-A powerful, flexible dock manager component for laying out, docking, undocking, pinning, and floating panes of content.
-
-**Tag Name:** `igc-dockmanager`
-
-**Module Import:**
-```typescript
-import { defineComponents, IgcDockManagerComponent } from 'igniteui-dockmanager';
-
-defineComponents(IgcDockManagerComponent);
-```
-
-### Properties
-
-#### Layout and Configuration
-
-##### `layout`
-- **Type:** `IgcDockManagerLayout`
-- **Description:** The layout configuration of the Dock Manager. Defines the structure of panes, including root pane, floating panes, and their relationships.
-
-##### `activePane`
-- **Type:** `IgcContentPane | null`
-- **Default:** `null`
-- **Description:** Determines the active content pane. The active pane typically has focus and may be visually highlighted.
-
-##### `maximizedPane`
-- **Type:** `IgcContentPane | IgcSplitPane | IgcTabGroupPane`
-- **Description:** Determines the pane that is currently maximized. When set, the specified pane fills the entire dock manager area.
-
-#### Docking Behavior
-
-##### `allowInnerDock`
-- **Type:** `boolean`
-- **Default:** `true`
-- **Description:** Whether docking inside a pane is allowed. When true, panes can be docked into other panes to create nested layouts.
-
-##### `allowSplitterDock`
-- **Type:** `boolean`
-- **Default:** `false`
-- **Description:** Whether docking over splitter is allowed. Enables docking directly in a split pane by dragging a pane over one of its splitters.
-
-##### `allowRootDock`
-- **Type:** `boolean`
-- **Default:** `true`
-- **Description:** Determines whether docking into the root-level pane is allowed. When set to true (default), panes can be docked directly into the root container. This is done by creating a new root pane and repositioning the existing root pane as a sibling to the newly docked content pane.
-
-##### `proximityDock`
-- **Type:** `boolean`
-- **Default:** `false`
-- **Description:** Determines whether docking indicators are displayed based on proximity while docking.
-
-##### `useFixedSizeOnDock`
-- **Type:** `'none' | 'vertical' | 'horizontal' | 'both'`
-- **Default:** `'none'`
-- **Description:** Specifies which docking orientations should apply the `FixedSize` sizing mode when panes are dynamically created via docking. This setting affects only dynamically created panes via user docking actions. It does not apply to programmatically created panes or layout restorations.
-
-#### Pane Actions
-
-##### `allowMaximize`
-- **Type:** `boolean`
-- **Default:** `true`
-- **Description:** Whether maximize action button is displayed for the panes.
-
-##### `closeBehavior`
-- **Type:** `PaneActionBehavior`
-- **Default:** `'allPanes'`
-- **Description:** Which panes get affected by close operations. Determines whether clicking the close button closes only the selected pane or all panes in a tab group.
-
-##### `unpinBehavior`
-- **Type:** `PaneActionBehavior`
-- **Default:** `'allPanes'`
-- **Description:** Determines which panes are affected by particular pane action such as closing or unpinning. Controls whether the selected pane or all panes are unpinned when clicking the unpin button.
-
-#### Floating Panes
-
-##### `allowFloatingPanesResize`
-- **Type:** `boolean`
-- **Default:** `true`
-- **Description:** Whether floating panes can be resized.
-
-##### `containedInBoundaries`
-- **Type:** `boolean`
-- **Default:** `false`
-- **Description:** Whether pane dragging stops when any of the pane's sides goes outside the DockManager's bounds. When true, floating panes are constrained within the dock manager boundaries.
-
-#### Visual Behavior
-
-##### `showPaneHeaders`
-- **Type:** `'always' | 'onHoverOnly'`
-- **Default:** `'always'`
-- **Description:** Determines when to display the pane headers - always or on hover of the pane.
-
-##### `showHeaderIconOnHover`
-- **Type:** `'none' | 'closeOnly' | 'moreOptionsOnly' | 'all'`
-- **Default:** `'none'`
-- **Description:** Which header icons are shown on hover. Controls the visibility behavior of header action buttons.
-
-##### `enableDragCursor`
-- **Type:** `boolean`
-- **Default:** `false`
-- **Description:** Enables changing the mouse cursor when hovering over a tab or pane header. When set to true, the cursor changes from the default to pointer, indicating that the header can be dragged (e.g., to dock or float the pane).
-
-#### Auto-scrolling
-
-##### `autoScrollConfig`
-- **Type:** `{ edgeThreshold: number, scrollSpeed: number }`
-- **Default:** `{ edgeThreshold: 20, scrollSpeed: 15 }`
-- **Description:** Configuration for edge auto-scrolling behavior during drag & resize operations.
-  - `edgeThreshold`: Distance in pixels from the container's edge that triggers scrolling.
-  - `scrollSpeed`: Number of pixels to scroll per interval (affects scroll rate).
-
-#### Keyboard Navigation
-
-##### `disableKeyboardNavigation`
-- **Type:** `boolean`
-- **Default:** `false`
-- **Description:** Disables all keyboard navigation within the dock manager.
-
-#### Localization
-
-##### `resourceStrings`
-- **Type:** `IgcDockManagerResourceStrings | undefined`
-- **Description:** The resource strings of the dock manager. Used for localizing UI text. In version 2.0+, localization should be configured using the `igniteui-i18n-core` package instead of this property.
-
-#### Context Menu
-
-##### `contextMenuPosition`
-- **Type:** `ContextMenuPosition`
-- **Description:** Position to open the context menu.
-
-#### Internal/Advanced Properties
-
-##### `dropPosition`
-- **Type:** `IgcDockManagerPoint`
-- **Description:** The drop position (pane) when docking.
-
-##### `draggedPane`
-- **Type:** `IgcContentPane | IgcSplitPane | IgcTabGroupPane | null`
-- **Description:** Determines the pane that is currently dragged.
-
-##### `direction`
-- **Type:** `string` (readonly)
-- **Description:** Gets the direction of the Dock Manager (ltr/rtl).
-
-##### `isValidDrop`
-- **Type:** `boolean`
-- **Description:** Whether the last drop/drag target was valid.
-
-### Methods
-
-#### `dropPane(): Promise<boolean>`
-Completes the drop operation for the currently dragged pane.
-
-**Returns:** Promise that resolves to true if the drop was successful, false otherwise.
-
-#### `removePane(pane: IgcDockManagerPane): Promise<void>`
-Removes a pane from the layout.
-
-**Parameters:**
-- `pane`: The pane to remove from the layout.
-
-**Returns:** Promise that resolves when the pane is removed.
-
-#### `focusPane(contentId: string): Promise<void>`
-Sets focus to a specific content pane by its ID.
-
-**Parameters:**
-- `contentId`: The ID of the content pane to focus.
-
-**Returns:** Promise that resolves when the pane receives focus.
-
-#### `scrollPaneIntoView(pane: IgcDockManagerPane): void`
-Scrolls a pane into view within the dock manager container.
-
-**Parameters:**
-- `pane`: The pane to scroll into view.
-
-#### `getDockedPanesContainerRect(): DOMRect | undefined`
-Gets the bounding rectangle of the docked panes container.
-
-**Returns:** The DOMRect of the container, or undefined if not available.
-
-#### `focusElement(): void`
-Sets focus to the dock manager element.
-
-### Events
-
-All events are `CustomEvent` instances that can be listened to using standard DOM event listeners or framework-specific event binding.
-
-#### Dock manager events
-
-##### `activePaneChanged`
-- **Type:** `CustomEvent<IgcActivePaneEventArgs>`
-- **Description:** Emitted when the active content pane changes.
-
-**Event Args:**
-```typescript
-interface IgcActivePaneEventArgs {
-  oldPane: IgcContentPane | null;
-  newPane: IgcContentPane | null;
-}
-```
-
-##### `layoutChange`
-- **Type:** `CustomEvent`
-- **Description:** Emitted after the layout has been programmatically updated.
-
-#### Pane Events
-
-##### `paneClose`
-- **Type:** `CustomEvent<IgcPaneCloseEventArgs>`
-- **Description:** Emitted when a pane is closed. Can be cancelled to prevent closing.
-
-##### `panePinnedToggle`
-- **Type:** `CustomEvent<IgcPanePinnedEventArgs>`
-- **Description:** Emitted when a pane is pinned or unpinned. Can be cancelled to prevent the pin state change.
-
-##### `paneScroll`
-- **Type:** `CustomEvent<IgcPaneScrollEventArgs>`
-- **Description:** Emitted when the user scrolls within a pane's content.
-
-#### Drag Events
-
-##### `paneDragStart`
-- **Type:** `CustomEvent<IgcPaneDragStartEventArgs>`
-- **Description:** Emitted when a pane drag operation begins. Can be cancelled to prevent dragging.
-
-##### `paneDragOver`
-- **Type:** `CustomEvent<IgcPaneDragOverEventArgs>`
-- **Description:** Emitted repeatedly as a pane is dragged.
-
-##### `paneDragEnd`
-- **Type:** `CustomEvent<IgcPaneDragEndEventArgs>`
-- **Description:** Emitted when a pane drag operation ends. Can be cancelled to prevent the drop.
-
-#### Floating Pane Resize Events
-
-##### `floatingPaneResizeStart`
-- **Type:** `CustomEvent<IgcFloatingPaneResizeEventArgs>`
-- **Description:** Emitted when a floating pane resize interaction begins. Can be cancelled to prevent resizing.
-
-##### `floatingPaneResizeMove`
-- **Type:** `CustomEvent<IgcFloatingPaneResizeMoveEventArgs>`
-- **Description:** Emitted while a floating pane is being resized.
-
-##### `floatingPaneResizeEnd`
-- **Type:** `CustomEvent<IgcFloatingPaneResizeEventArgs>`
-- **Description:** Emitted when a floating pane resize interaction ends.
-
-#### Splitter Events
-
-##### `splitterResizeStart`
-- **Type:** `CustomEvent<IgcSplitterResizeEventArgs>`
-- **Description:** Emitted when a splitter resize starts. Can be cancelled to prevent resizing.
-
-##### `splitterResizeEnd`
-- **Type:** `CustomEvent<IgcSplitterResizeEventArgs>`
-- **Description:** Emitted when a splitter resize ends.
-
-#### Header Connection Events
-
-##### `paneHeaderConnected`
-- **Type:** `CustomEvent<IgcPaneHeaderConnectionEventArgs>`
-- **Description:** Emitted when an `<igc-pane-header>` is connected to the DOM.
-
-##### `paneHeaderDisconnected`
-- **Type:** `CustomEvent<IgcPaneHeaderConnectionEventArgs>`
-- **Description:** Emitted when an `<igc-pane-header>` is disconnected from the DOM.
-
-##### `tabHeaderConnected`
-- **Type:** `CustomEvent<IgcTabHeaderConnectionEventArgs>`
-- **Description:** Emitted when an `<igc-tab-header>` is connected to the DOM.
-
-##### `tabHeaderDisconnected`
-- **Type:** `CustomEvent<IgcTabHeaderConnectionEventArgs>`
-- **Description:** Emitted when an `<igc-tab-header>` is disconnected from the DOM.
-
-### Types and Interfaces
-
-#### Layout Types
-
-##### `IgcDockManagerLayout`
-The main layout configuration object.
-
-```typescript
-interface IgcDockManagerLayout {
-  rootPane?: IgcDockManagerPane;
-  floatingPanes?: IgcSplitPane[];
-}
-```
-
-##### `IgcDockManagerPane`
-Union type representing any type of pane.
-
-```typescript
-type IgcDockManagerPane = IgcContentPane | IgcSplitPane | IgcTabGroupPane | IgcDocumentHost;
-```
-
-##### `IgcContentPane`
-Represents a content pane - the basic unit containing user content.
-
-```typescript
-interface IgcContentPane {
-  type: 'contentPane';
-  contentId: string;
-  header?: string;
-  tabHeaderId?: string;
-  unpinnedHeaderId?: string;
-  allowClose?: boolean;
-  allowPinning?: boolean;
-  allowDocking?: boolean;
-  allowFloating?: boolean;
-  allowMaximize?: boolean;
-  hidden?: boolean;
-  disabled?: boolean;
-  isPinned?: boolean;
-  isMaximized?: boolean;
-  documentOnly?: boolean;
-  acceptsInnerDock?: boolean;
-  size?: number;
-  floatingHeight?: number;
-  floatingWidth?: number;
-  floatingLocation?: IgcDockManagerPoint;
-}
-```
-
-##### `IgcSplitPane`
-Represents a split pane container that can hold multiple child panes.
-
-```typescript
-interface IgcSplitPane {
-  type: 'splitPane';
-  orientation: SplitPaneOrientation; // 'horizontal' | 'vertical'
-  panes: IgcDockManagerPane[];
-  size?: number;
-  floatingHeight?: number;
-  floatingWidth?: number;
-  floatingLocation?: IgcDockManagerPoint;
-  allowEmpty?: boolean;
-  isMaximized?: boolean;
-  useFixedSize?: boolean; // New in 1.16.0
-}
-```
-
-##### `IgcTabGroupPane`
-Represents a tab group that displays multiple panes as tabs.
-
-```typescript
-interface IgcTabGroupPane {
-  type: 'tabGroupPane';
-  panes: IgcContentPane[];
-  size?: number;
-  selectedIndex?: number;
-  allowEmpty?: boolean;
-}
-```
-
-##### `IgcDocumentHost`
-Represents a document host area where documents are displayed as tabs.
-
-```typescript
-interface IgcDocumentHost {
-  type: 'documentHost';
-  rootPane?: IgcDockManagerPane;
-  size?: number;
-}
-```
-
-#### Enums and String Union Types
-
-Starting with version 2.0, TypeScript enums have been refactored to string union types. Const objects are provided for backward compatibility.
-
-##### `DockManagerPaneType` / `IgcDockManagerPaneType`
-```typescript
-type DockManagerPaneType = 'splitPane' | 'contentPane' | 'tabGroupPane' | 'documentHost';
-
-const IgcDockManagerPaneType = {
-  splitPane: 'splitPane',
-  contentPane: 'contentPane',
-  tabGroupPane: 'tabGroupPane',
-  documentHost: 'documentHost'
-} as const;
-```
-
-##### `SplitPaneOrientation` / `IgcSplitPaneOrientation`
-```typescript
-type SplitPaneOrientation = 'horizontal' | 'vertical';
-
-const IgcSplitPaneOrientation = {
-  horizontal: 'horizontal',
-  vertical: 'vertical'
-} as const;
-```
-
-##### `PaneActionBehavior` / `IgcPaneActionBehavior`
-```typescript
-type PaneActionBehavior = 'selectedPane' | 'allPanes';
-
-const IgcPaneActionBehavior = {
-  selectedPane: 'selectedPane',
-  allPanes: 'allPanes'
-} as const;
-```
-
-##### `UnpinnedLocation` / `IgcUnpinnedLocation`
-```typescript
-type UnpinnedLocation = 'left' | 'right' | 'top' | 'bottom';
-
-const IgcUnpinnedLocation = {
-  left: 'left',
-  right: 'right',
-  top: 'top',
-  bottom: 'bottom'
-} as const;
-```
-
-##### `ContextMenuPosition`
-```typescript
-type ContextMenuPosition = 'start' | 'center' | 'end' | 'stretch';
-```
-
-#### Helper Types
-
-##### `IgcDockManagerPoint`
-```typescript
-interface IgcDockManagerPoint {
-  x: number;
-  y: number;
-}
-```
-
-##### `IgcDockManagerResourceStrings`
-Interface for localization strings. See the localization section in README.md for usage with version 2.0+.
-
-### Slots
-
-The Dock Manager provides several slots for customizing various UI elements:
-
-#### Button Slots
-
-- **`paneHeaderCloseButton`** - Custom close button for pane headers
-- **`tabHeaderCloseButton`** - Custom close button for tab headers
-- **`closeButton`** - Alias for pane/tab close button
-- **`moreTabsButton`** - Slot for the "more tabs" button
-- **`maximizeButton`** - Slot for maximize buttons
-- **`minimizeButton`** - Slot for minimize buttons
-- **`pinButton`** - Slot for pin buttons
-- **`unpinButton`** - Slot for unpin buttons
-- **`moreOptionsButton`** - Slot for more-options buttons on tab headers
-
-#### Other Slots
-
-- **`splitterHandle`** - Slot for custom splitter handle
-
-### CSS Custom Properties
-
-The Dock Manager exposes numerous CSS custom properties for styling:
-
-#### Colors
-
-- `--igc-background-color` - Background color
-- `--igc-active-color` - Active element color
-- `--igc-border-color` - Border color
-- `--igc-splitter-background` - Splitter background color
-- `--igc-splitter-background-hover` - Splitter background color on hover
-
-#### Sizing (v1.18.0+)
-
-- `--igc-splitter-thickness` - Thickness of splitters (replaces `--igc-splitter-width`)
-- `--igc-resize-handle-size` - Size of resize handles (replaces `--igc-resize-handle-height`)
-- `--igc-resize-handle-thickness` - Thickness of resize handles (replaces `--igc-resize-handle-width`)
-
-#### Resize Target Borders (v1.18.0+)
-
-- `--igc-resize-target-border-color` - Color of the border highlighting the pane being resized
-- `--igc-resize-target-border-width` - Width of the resize target border
-- `--igc-resize-target-border-style` - Style of the resize target border (solid, dashed, etc.)
-
-#### Scrollbars (v1.15.0+)
-
-CSS variables are available for styling scrollbars (exact variable names may vary by implementation).
-
-### CSS Parts
-
-The Dock Manager exposes several CSS parts for advanced styling:
-
-#### Pane Parts
-
-- `pane` - Content panes
-- `pane-header` - Pane headers
-- `header-title` - Header title area
-
-#### Tab Parts
-
-- `tab-header` - Tab headers
-- `tab-header-close-button` - Close button on tabs
-  - Options: `active`, `inactive`, `selected`, `hovered`, `hover`
-- `tabs-more-menu-content` - More tabs menu content container
-- `tabs-more-menu-item` - Individual items in the more tabs menu
-
-#### Splitter Parts
-
-- `splitter` - Splitter elements
-- `splitter-handle` - Splitter handle (drag area)
-  - Options: `horizontal`, `vertical`
-
-### Content ID Parts (v1.14.0+)
-
-Each pane with a `contentId` also exposes that ID as a CSS part, allowing for per-pane styling.
-
----
-
-## Migration Guide: v1.x to v2.0
-
-### Breaking Changes
-
-#### 1. Import Changes
-
-**Before (v1.x):**
-```typescript
-import { defineCustomElements } from 'igniteui-dockmanager/loader';
-
-defineCustomElements();
-```
-
-**After (v2.0+):**
-```typescript
-import { defineComponents, IgcDockManagerComponent } from 'igniteui-dockmanager';
-
-defineComponents(IgcDockManagerComponent);
-```
-
-#### 2. Localization
-
-**Before (v1.x):**
-```typescript
-import { IgcDockManagerResourceStringsES } from 'igniteui-dockmanager';
-
-dockManager.resourceStrings = IgcDockManagerResourceStringsES;
-```
-
-**After (v2.0+):**
-```typescript
-import { registerI18n } from 'igniteui-i18n-core';
-import { DockManagerResourceStringsES } from 'igniteui-i18n-resources';
-
-registerI18n(DockManagerResourceStringsES, 'es');
-```
-
-### Recommended Updates
-
-#### Enum to String Union Types
-
-While backward compatibility is maintained, it's recommended to update to string literals:
-
-**Before:**
-```typescript
-const layout: IgcDockManagerLayout = {
-  rootPane: {
-    type: IgcDockManagerPaneType.splitPane,
-    orientation: IgcSplitPaneOrientation.horizontal,
-    panes: []
-  }
-};
-```
-
-**After (recommended):**
-```typescript
-const layout: IgcDockManagerLayout = {
-  rootPane: {
-    type: 'splitPane',
-    orientation: 'horizontal',
-    panes: []
-  }
-};
-```
-
----
-
-## Version History
-
-- **2.0.0** (Current) - Lit framework migration, localization refactoring
-- **1.18.0** - Splitter docking, edge docking, fixed-size enhancements
-- **1.17.0** - Fixed-size on dock, auto-scroll improvements
-- **1.16.0** - Splitter docking, fixed-size split panes
-- **1.15.0** - Close/unpin behaviors
-- **1.14.0** - Proximity dock, contained boundaries, show pane headers
-- **1.13.0** - Inner dock controls, focus pane method
-- **1.12.5** - Pane scroll event
-
-See [CHANGELOG.md](./CHANGELOG.md) for complete version history.
+- Reads `lang` from the document root (`<html lang>` only); falls back to English (`en`) if missing or unsupported.
+- Built-in resource strings: English (`en`), Japanese (`jp`), Korean (`ko`), Spanish (`es`).
+- Use `resourceStrings` to override labels at runtime; use `addResourceStrings(language, resourceStrings)` to register additional locales and then set `lang` on `<html>`.
+- Localized strings are applied to context menus, tooltips, buttons, and ARIA labels.
+
+### <a name='api'>API</a>
+
+#### IgcDockManagerComponent
+
+##### Properties
+
+| Name | Description | Type |
+| --- | --- | --- |
+| activePane | Determines the active content pane. | `IgcContentPane \| null` |
+| allowMaximize | Whether maximize action button is displayed for panes. Defaults to true. | `boolean` |
+| allowInnerDock | Whether docking inside a pane is allowed. Defaults to true. | `boolean` |
+| allowRootDock | Whether docking into the root-level pane is allowed. Defaults to true. | `boolean` |
+| allowSplitterDock | Whether docking over a splitter is allowed. Defaults to false. | `boolean` |
+| allowFloatingPanesResize | Whether floating panes can be resized. Defaults to true. | `boolean` |
+| autoScrollConfig | Edge auto-scroll configuration used during drag/resize. Defaults to `{ edgeThreshold: 20, scrollSpeed: 15 }`. | `{ edgeThreshold: number; scrollSpeed: number }` |
+| closeBehavior | Which panes are affected by close operations. Defaults to `allPanes`. | `PaneActionBehavior` |
+| containedInBoundaries | Whether pane dragging stops when any pane side leaves the Dock Manager bounds. Defaults to false. | `boolean` |
+| contextMenuPosition | Position to open the context menu. | `ContextMenuPosition` |
+| direction | Gets the direction of the Dock Manager. | `string` |
+| disableKeyboardNavigation | Disables built-in keyboard navigation. Defaults to false. | `boolean` |
+| draggedPane | Determines the pane that is currently dragged. | `IgcContentPane \| IgcSplitPane \| IgcTabGroupPane \| null` |
+| dropPosition | Drop position when docking programmatically. | `IgcDockManagerPoint` |
+| enableDragCursor | Enables pointer cursor when hovering draggable headers. Defaults to false. | `boolean` |
+| isValidDrop | Whether the last drop/drag target was valid. | `boolean` |
+| layout | The layout configuration of the Dock Manager. | `IgcDockManagerLayout` |
+| maximizedPane | Determines the pane that is currently maximized. | `IgcContentPane \| IgcSplitPane \| IgcTabGroupPane` |
+| navigationPaneMeta | Metadata for the pane-navigator overlay. | `IgcPaneNavigatorMetadata \| null` |
+| proximityDock | Enables proximity docking (without showing indicators). Defaults to false. | `boolean` |
+| resourceStrings | Gets/sets the resource strings. | `IgcDockManagerResourceStrings` |
+| showHeaderIconOnHover | Which header icons are shown on hover. Defaults to `none`. | `'none' \| 'closeOnly' \| 'moreOptionsOnly' \| 'all'` |
+| showPaneHeaders | Whether pane headers are shown always or only on hover. Defaults to `always`. | `'always' \| 'onHoverOnly'` |
+| unpinBehavior | Which panes are affected by unpin operations. Defaults to `allPanes`. | `PaneActionBehavior` |
+| useFixedSizeOnDock | Apply `FixedSize` sizing mode on docking for specific orientations. Defaults to `none`. | `'none' \| 'vertical' \| 'horizontal' \| 'both'` |
+
+
+##### Methods
+
+| Name | Description | Return type | Parameters |
+| --- | --- | --- | --- |
+| dropPane | Drops the current `draggedPane` at the specified `dropPosition`. Resolves to true if the pane was docked. | `Promise<boolean>` | - |
+| removePane | Removes a pane from the layout. | `Promise<void>` | pane: `IgcDockManagerPane` |
+| focusPane | Focuses a pane by its content id. | `Promise<void>` | contentId: `string` |
+| focusElement | Focuses the dock manager host element. | `void` | - |
+| getDockedPanesContainerRect | Returns the bounding client rect of the docked panes container. | `DOMRect \| undefined` | - |
+| scrollPaneIntoView | Scrolls the docked panes container to bring a pane into view. | `void` | pane: `IgcDockManagerPane` |
+
+##### Events
+
+| Name | Description | Cancelable | Type |
+| --- | --- | --- | --- |
+| activePaneChanged | Raised when a pane is selected/activated. | true | `CustomEvent<IgcActivePaneEventArgs>` |
+| floatingPaneResizeStart | Raised when a floating pane resize starts. | true | `CustomEvent<IgcFloatingPaneResizeEventArgs>` |
+| floatingPaneResizeMove | Raised while a floating pane is being resized. | true | `CustomEvent<IgcFloatingPaneResizeMoveEventArgs>` |
+| floatingPaneResizeEnd | Raised when a floating pane resize ends. | false | `CustomEvent<IgcFloatingPaneResizeEventArgs>` |
+| layoutChange | Raised when the layout updates programmatically. | false | `CustomEvent` |
+| paneDragStart | Raised when a pane drag starts. | true | `CustomEvent<IgcPaneDragStartEventArgs>` |
+| paneDragOver | Raised while a pane is dragged. | true | `CustomEvent<IgcPaneDragOverEventArgs>` |
+| paneDragEnd | Raised when a pane drag ends. | false | `CustomEvent<IgcPaneDragEndEventArgs>` |
+| paneFlyoutToggle | Raised when an unpinned pane flyout opens or closes. | true | `CustomEvent<IgcPaneFlyoutEventArgs>` |
+| paneHeaderConnected | Raised when a pane header element is connected. | false | `CustomEvent<IgcPaneHeaderConnectionEventArgs>` |
+| paneHeaderDisconnected | Raised when a pane header element is disconnected. | false | `CustomEvent<IgcPaneHeaderConnectionEventArgs>` |
+| tabHeaderConnected | Raised when a tab header element is connected. | false | `CustomEvent<IgcTabHeaderConnectionEventArgs>` |
+| tabHeaderDisconnected | Raised when a tab header element is disconnected. | false | `CustomEvent<IgcTabHeaderConnectionEventArgs>` |
+| paneClose | Raised when panes are about to close. | true | `CustomEvent<IgcPaneCloseEventArgs>` |
+| paneScroll | Raised when a pane is scrolled. | true | `CustomEvent<IgcPaneScrollEventArgs>` |
+| panePinnedToggle | Raised when panes are pinned or unpinned. | true | `CustomEvent<IgcPanePinnedEventArgs>` |
+| splitterResizeStart | Raised when a splitter resizing starts. | true | `CustomEvent<IgcSplitterResizeEventArgs>` |
+| splitterResizeEnd | Raised when a splitter resizing ends. | false | `CustomEvent<IgcSplitterResizeEventArgs>` |
+
+##### CSS Parts
+|Name | Description |
+|-----|-------------|
+| content-pane | The content pane component. |
+| split-pane | The split pane component |
+| floating-window | Indicates a floating pane |
+| pane-header | The content pane header component |
+| pane-header-content | The content area of the content pane header |
+| pane-header-actions | The actions area of the content pane header |
+| pane-header-close-button| The close button of a pane header |
+| pane-header-maximize-button| The maximize button of a pane header |
+| pane-header-minimize-button| The minimize button of a pane header |
+| pane-header-pin-button| The pin button of a pane header |
+| pane-header-unpin-button| The unpin button of a pane header |
+| splitter | The resizing splitter component |
+| splitter-base | The base element of the splitter component |
+| splitter-ghost | The ghost element of the splitter component |
+| splitter-handle | Indicates the custom splitter handle. |
+| tab-panel | The tab panel component |
+| tab-strip-area | The tab strip area containing the tab headers. |
+| tab-strip-actions | The tab strip area containing the tab actions. |
+| tabs-container | The container area of the tabs |
+| tabs-content | The content area of the tabs |
+| tabs-minimize-button | The minimize button of the tabs |
+| tabs-maximize-button | The minimize button of the tabs |
+| tabs-more-button | The more button of the tabs |
+| context-menu | The context menu component |
+| context-menu-item | An item in the context menu component |
+| context-menu-content | The content section of the context menu component |
+| context-menu-close-button | The close button in the context menu component |
+| context-menu-unpin-button | The unpin button in the context menu component|
+| docking-preview | The docking preview area |
+| docking-indicator | The non-root docking indicator |
+| root-docking-indicator | The root docking indicator |
+| pane-navigator | The pane navigator component |
+| pane-navigator-header | The header area of the pane navigator |
+| pane-navigator-body | The body area of the pane navigator |
+| pane-navigator-items-group | An items group in the pane navigator component |
+| pane-navigator-items-group-title | The title element of an items group in the pane navigator |
+| pane-navigator-item | An item in the pane navigator |
+| tab-header | The tab header component |
+| header-title | The header title area of a tab header. |
+| tab-header-close-button | The close button of a tab header |
+| tab-header-more-options-button | The more options button of a tab header |
+| unpinned-pane-header | The unpinned pane header component |
+| unpinned-tab-area | Indicates the unpinned tab area. |
+| unpinned-tab-area--left | Indicates the unpinned tab area on the left. |
+| unpinned-tab-area--right | Indicates the unpinned tab area on the right. |
+| unpinned-tab-area--bottom | Indicates the unpinned tab area on the bottom. |
+| unpinned-tab-area--horizontal | Indicates a horizontal unpinned tab area with top or bottom location. |
+| unpinned-tab-area--hidden | Indicates an unpinned tab area without any panes. |
+| single-floating | Applies to a single floating `content-pane`. |
+| active | Indicates an active state. Applies to `pane-header`, `pane-header-content`, `pane-header-actions`, `tab-header`, `unpinned-pane-header`, `tab-header-close-button`, `tab-header-more-options-button`  . |
+| disabled | Indicates a disabled state. Applies to `context-menu`, `pane-navigator`, `content-pane`, `pane-header`, `pane-header-content`, `pane-header-actions`, `unpinned-pane-header`, `tab-header`, `tab-panel`, `pane-navigator-item`. |
+| floating | Indicates a floating pane placement. Applies to `pane-header`, `pane-header-content`, `pane-header-actions`, `tab-header-more-options`. |
+| window| Indicates a floating window placement. Applies to `pane-header`, `pane-header-content`, `pane-header-actions`. |
+| selected| Indicates a selected state. Applies to `tab-header`, `tab-header-close-button`, `pane-navigator-item`, `tab-panel` |
+| document | Indicates a document host. Applies to `tabs-content`. |
+| start | Indicates a position at start. Applies to `unpinned-pane-header`. |
+| end | Indicates a position at end. Applies to `unpinned-pane-header`. |
+| top | Indicates a top tabs position. Applies to `tab-header`, `tab-strip-area`, `tab-strip-actions`. |
+| bottom | Indicates a bottom tabs position. Applies to `tab-header`, `tab-strip-area`, `tab-strip-actions`. |
+| horizontal | Indicates a horizontal position. Applies to `unpinned-pane-header`, `splitter-handle`. |
+| vertical | Indicates a vertical position. Applies to `unpinned-pane-header`, `splitter-handle`. |
+| hovered | Indicates a hovered state. Applies to `tab-header-close-button` |
+| hover-preview-close | Indicates the close button shown on hover. Applies to `tab-header`. |
+| hover-preview-options | Indicates the more options button shown on hover. Applies to `tab-header`. |
+
+##### Slots
+| Name                  | Description                                  |
+| --------------------- | -------------------------------------------- |
+| pinButton             | The pin button slot.                         |
+| unpinButton           | The unpin button slot.                       |
+| maximizeButton        | The maximize button slot.                    |
+| minimizeButton        | The minimize button slot.                    |
+| moreOptionsButton     | The more options button slot.                |
+| closeButton           | The close button in pane and tab headers     |
+| moreTabsButton        | The more tabs button slot in tabs component. |
+| tabHeaderCloseButton  | The close button slot of a tab header.       |
+| paneHeaderCloseButton | The close button slot of a pane header.      |
+| splitterHandle        | The splitter handle slot.                    |
+
+##### CSS Custom Properties
+
+| Name | Description | Default |
+| --- | --- | --- |
+| --igc-pane-header-height | Sets the exact height of pane headers; hover detection uses this when `showPaneHeaders` is `onHoverOnly`. | `40px` |
+| --igc-pane-header-min-height | Sets the minimum height of pane headers; content cannot shrink below this value. | `40px` |
+| --igc-background-color | Base background color. | `#e5e7e9` (light) / `#111` (dark) |
+| --igc-accent-color | Accent color for highlights and buttons. | `#fff` (light) / `#424242` (dark) |
+| --igc-text-color | Primary text color. | `rgb(0 0 0 / 72%)` (light) / `rgb(255 255 255 / 70%)` (dark) |
+| --igc-border-color | Border color for panes and tabs. | `#f3f5f7` (light) / `#212121` (dark) |
+| --igc-resize-target-border-color / --igc-resize-target-border-width / --igc-resize-target-border-style | Border highlight shown on the pane being resized. | `magenta` / `0` / `solid` |
+| --igc-resize-handle-width / --igc-resize-handle-height | Size of resize handles (legacy names used as fallbacks for thickness/size). | `2px` / `80px` |
+| --igc-resize-handle-size / --igc-resize-handle-thickness | Orientation-agnostic resize handle size/thickness. | `80px` / `2px` |
+| --igc-splitter-background | Splitter fill color. | `#d3d6d9` (light) / `#000` (dark) |
+| --igc-splitter-thickness | Splitter thickness. | `4px` |
+| --igc-joystick-background / --igc-joystick-border-color / --igc-joystick-icon-color / --igc-joystick-icon-color-active | Colors for docking indicators. | Accent / Accent / Text / `#000` (light) / `#fff` (dark) |
+| --igc-pane-content-background / --igc-pane-content-text | Pane content area background/text. | `#f3f5f7` / `rgb(0 0 0 / 72%)` (light); `#212121` / `rgb(255 255 255 / 70%)` (dark) |
+| --igc-tab-background / --igc-tab-text / --igc-tab-background-active / --igc-tab-border-color | Tab background/text colors and borders. | Based on background/border defaults |
+| --igc-floating-pane-border-color | Border color for floating panes. | `#fff` (light) / `rgb(0 0 0 / 26%)` (dark) |
+| --igc-context-menu-background / --igc-context-menu-background-active / --igc-context-menu-color / --igc-context-menu-color-active | Context menu palette. | Accent / Border / Text / `#000` (light) / `#fff` (dark) |
+| --igc-flyout-shadow-color | Shadow color for flyouts. | `rgb(0 0 0 / 8%)` (light) / `rgb(0 0 0 / 38%)` (dark) |
+| --igc-drop-shadow-background | Color for docking drop shadow preview. | `rgb(cornflowerblue, 20%)` |
+| --igc-disabled-color | Disabled state color. | `rgb(0 0 0 / 38%)` (light) / `rgb(255 255 255 / 50%)` (dark) |
+| --igc-button-component-text | Text color for embedded buttons. | `inherit` |
+| --igc-sb-size | Scrollbar size. | `12px` |
+| --igc-sb-track-bg-color / --igc-sb-track-bg-color-hover | Scrollbar track colors. | `#e5e7e9` (light) / `#111` (dark) |
+| --igc-sb-track-border-color / --igc-sb-track-border-size | Scrollbar track border styling. | `transparent` / `0` |
+| --igc-sb-corner-bg / --igc-sb-corner-border-color / --igc-sb-corner-border-size | Scrollbar corner styling. | `#e5e7e9` (light) / `#111` (dark), `transparent`, `0` |
+| --igc-sb-thumb-border-size / --igc-sb-thumb-min-height | Scrollbar thumb border size and min height. | `0` / `32px` |
+| --igc-sb-thumb-border-color / --igc-sb-thumb-border-radius | Scrollbar thumb border color/radius. | `transparent` / `0` |
+| --igc-sb-thumb-bg-color / --igc-sb-thumb-bg-color-hover | Scrollbar thumb colors. | `#d1d1d1` → `#afafaf` (light); `#3c3c3c` → `#616161` (dark) |
+
+
+#### IgcDockManagerLayout
+
+| Name          | Description                        | Required | Type           |
+|---------------|------------------------------------|----------|----------------|
+| rootPane      | The root split pane of the layout. | true     | `IgcSplitPane` |
+| floatingPanes | The floating panes of the layout.  | false    | `IgcSplitPane[]` |
+
+#### IgcContentPane
+
+| Name             | Description                        | Required | Type           |
+|------------------|------------------------------------|----------|----------------|
+| id | The id of the pane. If not set the Dock Manager generates it automatically. | false | `string` |
+| type | The type of the pane. | true | `IgcDockManagerPaneType.contentPane` |
+| contentId | Slot name of the content element. | true | `string` |
+| header | Text header for the pane (also used for ARIA even when templates are provided). | true | `string` |
+| headerId | Slot name of the pane header element. Overrides `header` text. | false | `string` |
+| tabHeaderId | Slot name of the tab header element. Falls back to `header` if not set. | false | `string` |
+| unpinnedHeaderId | Slot name of the unpinned header element. Falls back to `header` if not set. | false | `string` |
+| floatingHeaderId | Slot name of the floating header element. Falls back to `headerId`. | false | `string` |
+| size | Relative size of the pane. Defaults to 100. | false | `number` |
+| allowClose | Whether the pane can be closed. Defaults to true. | false | `boolean` |
+| allowMaximize | Whether the pane can be maximized. Defaults to true. | false | `boolean` |
+| allowPinning | Whether the pane can be pinned/unpinned. Defaults to true. | false | `boolean` |
+| allowDocking | Whether the pane can be docked. Defaults to true. | false | `boolean` |
+| allowFloating | Whether the pane can be floated. Defaults to true. | false | `boolean` |
+| acceptsInnerDock | Whether other panes can be docked inside this pane. Defaults to true. | false | `boolean` |
+| unpinnedSize | Absolute size when unpinned. Defaults to 200. | false | `number` |
+| isPinned | Whether the pane is pinned. Defaults to true. | false | `boolean` |
+| isMaximized | Whether the pane is maximized. Defaults to false. | false | `boolean` |
+| unpinnedLocation | Preferred unpinned location. Defaults to auto-calculated (left if unknown). | false | `IgcUnpinnedLocation` |
+| hidden | Whether the pane is hidden. Defaults to false. | false | `boolean` |
+| disabled | Whether the pane is disabled. Defaults to false. | false | `boolean` |
+| documentOnly | Restricts docking to document hosts only. Defaults to false. | false | `boolean` |
+
+#### IgcSplitPane
+
+| Name             | Description                        | Required | Type           |
+|------------------|------------------------------------|----------|----------------|
+| id               | The id of the pane. If not set the Dock Manager generates it automatically. | false | `string` |
+| type             | The type of the pane. | true| `IgcDockManagerPaneType.splitPane` |
+| orientation      | The slot attribute's value of the content element. | true | `IgcSplitPaneOrientation` |
+| panes            | The child panes of the split pane. | true | `IgcDockManagerPane[]` |
+| size             | The relative size of the pane. Defaults to 100. | false | `number` |
+| floatingLocation | The absolute location point of the pane. Applies only for floating panes. | false | `IgcDockManagerPoint` |
+| floatingWidth    | The absolute width of the pane. Applies only for floating panes. Defaults to 100. | false | `number` |
+| floatingHeight   | The absolute height of the pane. Applies only for floating panes. Defaults to 100. | false | `number` |
+| floatingResizable| Determines whether floating pane resizing is allowed. Applies only for floating panes.| false | `boolean` |
+| allowEmpty       | Determines whether the pane should present in the UI when empty. | false | `boolean` |
+| useFixedSize     | Sizes child panes in pixels and allows scrollable overflow when resizing beyond the viewport. Defaults to false. | false | `boolean` |
+| isMaximized       | Determines whether a split pane is maximized or not. Defaults to false. (Deprecated in favor of pane-level maximize.) | false | `boolean` |
+
+#### IgcTabGroupPane
+
+| Name             | Description                        | Required | Type           |
+|------------------|------------------------------------|----------|----------------|
+| id               | The id of the pane. If not set the Dock Manager generates it automatically. | false | `string` |
+| type             | The type of the pane. | true| `IgcDockManagerPaneType.tabGroupPane` |
+| panes            | The child content panes of the tab group. | true | `IgcDockManagerPane[]` |
+| size             | The relative size of the pane. Defaults to 100. | false | `number` |
+| selectedIndex    | The index of the selected tab. | false | `number` |
+| allowEmpty       | Determines whether the pane should present in the UI when empty. | false | `boolean` |
+| isMaximized      | Determines whether a split pane is maximized or not. Defaults to false. | false | `boolean` |
+
+
+#### IgcDocumentHost
+
+| Name             | Description                        | Required | Type           |
+|------------------|------------------------------------|----------|----------------|
+| id               | The id of the pane. If not set the Dock Manager generates it automatically. | false | `string` |
+| type             | The type of the pane. | true| `IgcDockManagerPaneType.documentHost` |
+| rootPane         | The root split pane of the document host. | true | `IgcSplitPane` |
+| size             | The relative size of the pane. Defaults to 100. | false | `number` |
+
+#### IgcDockingIndicator
+
+| Name             | Description                        | Required | Type           |
+|------------------|------------------------------------|----------|----------------|
+| position |Gets the position of the docking indicator. | false | `IgcDockingIndicatorPosition` |
+| isRoot     | Gets a value indicating whether the docking indicator is a root one. | true| `boolean` |
+| direction| Gets a value indicating the direction of the docking indicator. | true | `string` |
+
+
+
+
+#### IgcPaneHeaderElement/IgcTabHeaderElement
+
+| Name             | Description                        | Type             |
+|------------------|----------------------------------- |------------------|
+| dragService      | Gets/sets the drag service.        | `IgcDragService` |
+
+#### IgcDockManagerResourceStrings
+
+| Name             | Required | Type           |
+|------------------|----------|----------------|
+| close            | false    | `string`       |
+| pin              | false    | `string`       |
+| unpin            | false    | `string`       |
+| maximize         | false    | `string`       |
+| minimize         | false    | `string`       |
+| panes            | false    | `string`       |
+| documents        | false    | `string`       |
+| moreTabs         | false    | `string`       |
+| moreOptions      | false    | `string`       |
+
+
+##### Other
+
+| Name               | Description                   | Return type    | Parameters                                                     |
+|--------------------|-------------------------------|----------------|----------------------------------------------------------------|
+| addResourceStrings | Adds custom resource strings. |                | language: `string`, resourceStrings: `IgcDockManagerResourceStrings` |
+
+## <a name='acceptance'>5. Acceptance criteria </a>
+
+- Must render the provided layout (root + floating panes) without errors and preserve pane order, sizes, and selected tabs.
+- Drag/dock/float/pin/unpin operations must update the layout state and emit corresponding events (paneDrag*, panePinnedToggle, paneFlyoutToggle).
+- Splitter resize must respect min sizes and emit splitterResize* events; floating panes must be resizable when allowed.
+- Keyboard navigation (section 6.1) must move focus/panes as described when not disabled.
+- Localization via `resourceStrings` must reflect in context menus/tooltips/ARIA labels; `lang` detection falls back to `en` when unsupported.
+- CSS custom properties for pane header sizing must apply to rendering and hover detection when `showPaneHeaders` is `onHoverOnly`.
 
 ## <a name='accessibility'>6. Accessibility </a>
 
@@ -756,39 +449,41 @@ See [CHANGELOG.md](./CHANGELOG.md) for complete version history.
 
 ### <a name='aria'>6.2 ARIA Support </a>
 
-A
+- Host sets `role="group"` and is focusable (`tabIndex=0`) to participate in page navigation.
+- Pane headers/tabs use text headers (or slotted headers) for accessible names; `header` text is still used for ARIA when templates are provided.
+- Action buttons (close/pin/maximize/more) expose labels from `resourceStrings` for screen readers.
+- Keyboard shortcuts can be disabled via `disableKeyboardNavigation` when embedding in custom accessibility flows.
 
 ## <a name='i18n'>7. Internationalization </a>
 
+See [Globalization/Localization](#globalization) for localization behavior and APIs.
+
 ### <a name='rtl'>7.1 RTL Support </a>
 
-A
+- Honors document direction (`dir="rtl"`), reversing horizontal docking indicators, scroll directions, and splitter drag behavior where applicable.
 
 ## <a name='assumptions-and-limitations'>8. Assumptions and Limitations </a>
 
-A
+- `contentId` values must be unique within a layout and map to slotted content in the light DOM.
+- Document-only panes (`documentOnly`) require a document host; if none exists, docking is limited accordingly.
+- Persistence of layouts (save/load) is app-owned; the component exposes layout state but does not store it.
+- Extremely nested layouts or oversized content can require host scroll containers—set `useFixedSize` or size constraints as needed.
 
 ## <a name='test-scenarios'>9. Test Scenarios </a>
 
 ### Automation
 
-#### Initial view
+- Initial render: loads provided layout (root + floating panes), verifies active pane, tab selection, and header visibility rules.
+- Drag & dock: dock content panes to all indicator positions (root and inner), verify events and resulting layout structure.
+- Pin/unpin/flyout: toggle pin state, open flyout, verify `panePinnedToggle` and `paneFlyoutToggle` events and focus behavior.
+- Splitter resize: resize with min constraints; verify splitterResize* events and size updates; fixed-size panes allow scroll overflow.
+- Floating resize/move: resize via handles, move inside boundaries when `containedInBoundaries` is true; verify floatingPaneResize* events.
+- Keyboard navigation: cover shortcuts in 6.1; ensure `disableKeyboardNavigation` stops built-ins.
+- API ↔ UI sync: set `layout`, `activePane`, `maximizedPane` programmatically and via UI; verify events fire and state matches.
+- Localization: set `resourceStrings` and `lang`; verify labels/tooltips reflect strings; fallback to `en` when missing.
+- CSS vars: set `--igc-pane-header-height` / `--igc-pane-header-min-height`; verify rendered height and hover activation respect values.
 
-* S
-
-#### Interaction
-
-* S
-
-#### Keyboard Navigation/Interaction
-
-* S
-#### API <-> UI updates
-
-* A
-#### Localization
-
-* S
 ### Manual
 
-* S
+- Visual inspection of docking indicators, hover-revealed headers when `showPaneHeaders='onHoverOnly'`, and custom slotted buttons.
+- RTL layout pass (dir="rtl"): docking indicators, scroll/resizing direction, and tab order feel natural.
