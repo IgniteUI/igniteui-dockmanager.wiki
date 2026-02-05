@@ -109,7 +109,8 @@ As a developer:
 ### <a name='globalization'>Globalization/Localization</a>
 
 - Reads `lang` from the document root (`<html lang>` only); falls back to English (`en`) if missing or unsupported.
-- Built-in resource strings: English (`en`), Japanese (`jp`), Korean (`ko`), Spanish (`es`).
+- In v1.0.x, built-in resource strings: English (`en`), Japanese (`jp`), Korean (`ko`), Spanish (`es`).
+- Since v2.0.x (Lit), localization is provided through `igniteui-i18n-core`; install the `igniteui-i18n-resources` peer package and register bundles (e.g., with `registerI18n`) before setting `lang`.
 - Use `resourceStrings` to override labels at runtime; use `addResourceStrings(language, resourceStrings)` to register additional locales and then set `lang` on `<html>`.
 - Localized strings are applied to context menus, tooltips, buttons, and ARIA labels.
 
