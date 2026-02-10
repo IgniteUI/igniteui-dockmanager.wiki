@@ -269,8 +269,6 @@ As a developer:
 
 | Name | Description | Default |
 | --- | --- | --- |
-| --igc-pane-header-height | Sets the exact height of pane headers; hover detection uses this when `showPaneHeaders` is `onHoverOnly`. | `40px` |
-| --igc-pane-header-min-height | Sets the minimum height of pane headers; content cannot shrink below this value. | `40px` |
 | --igc-background-color | Base background color. | `#e5e7e9` (light) / `#111` (dark) |
 | --igc-accent-color | Accent color for highlights and buttons. | `#fff` (light) / `#424242` (dark) |
 | --igc-text-color | Primary text color. | `rgb(0 0 0 / 72%)` (light) / `rgb(255 255 255 / 70%)` (dark) |
