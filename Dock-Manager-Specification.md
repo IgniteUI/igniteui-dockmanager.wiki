@@ -414,7 +414,6 @@ As a developer:
 - Splitter resize must respect min sizes and emit splitterResize* events; floating panes must be resizable when allowed.
 - Keyboard navigation (section 6.1) must move focus/panes as described when not disabled.
 - Localization via `resourceStrings` must reflect in context menus/tooltips/ARIA labels; `lang` detection falls back to `en` when unsupported.
-- CSS custom properties for pane header sizing must apply to rendering and hover detection when `showPaneHeaders` is `onHoverOnly`.
 
 ## <a name='accessibility'>6. Accessibility </a>
 
